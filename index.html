@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blacksburg Apartment Matcher</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <h1>Blacksburg Apartment Matcher</h1>
+            </div>
+            <p class="subtitle">Find your perfect apartment match in Blacksburg, Virginia</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="profile">
+                <i class="fas fa-user"></i>
+                Profile
+            </button>
+            <button class="nav-tab" data-tab="survey">
+                <i class="fas fa-clipboard-list"></i>
+                Survey
+            </button>
+            <button class="nav-tab" data-tab="roommate-survey">
+                <i class="fas fa-users"></i>
+                Roommate Survey
+            </button>
+            <button class="nav-tab" data-tab="results">
+                <i class="fas fa-chart-line"></i>
+                Results
+            </button>
+            <button class="nav-tab" data-tab="preferences">
+                <i class="fas fa-sliders-h"></i>
+                Preferences
+            </button>
+        </nav>
+
+        <!-- Profile Section -->
+        <section id="profile" class="tab-content active">
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <h2 style="margin:0"><i class="fas fa-user-plus"></i> Create Your Profile</h2>
+                    <div>
+                        <button id="clear-saved-data" type="button" class="btn btn-outline" style="margin-left:8px;">Clear saved data</button>
+                    </div>
+                </div>
+                <div id="profilePreview" style="margin-bottom:20px; display:none;">
+                    <img id="profilePicPreview" src="" alt="Profile picture" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,0.2);">
+                    <div id="profileNamePreview" style="color:#fff;font-weight:600;margin-top:8px;"></div>
+                    <div id="profileBioPreview" style="color:#fff;opacity:0.95;margin-top:6px;"></div>
+                </div>
+                <form id="profileForm" class="profile-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="18" max="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="occupation">Occupation</label>
+                        <select id="occupation" name="occupation" required>
+                            <option value="">Select your occupation</option>
+                            <option value="student">Student</option>
+                            <option value="graduate-student">Graduate Student</option>
+                            <option value="professional">Professional</option>
+                            <option value="faculty">Faculty/Staff</option>
+                            <option value="researcher">Researcher</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Monthly Budget Range</label>
+                        <select id="budget" name="budget" required>
+                            <option value="500-800">$500 - $800</option>
+                            <option value="800-1200">$800 - $1,200</option>
+                            <option value="1200-1500">$1,200 - $1,500</option>
+                            <option value="1500-2000">$1,500 - $2,000</option>
+                            <option value="2000+">$2,000+</option>
+                        </select>
+                    
+                    <div class="form-group">
+                        <label for="roommates">Roommate Preference</label>
+                        <select id="roommates" name="roommates" required>
+                            <option value="">Select preference</option>
+                            <option value="solo">Live alone</option>
+                            <option value="1-roommate">1 roommate</option>
+                            <option value="2-roommates">2 roommates</option>
+                            <option value="3+">3+ roommates</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+
+                        <label for="lease-length">Preferred Lease Length</label>
+                        <select id="lease-length" name="lease-length" required>
+                            <option value="">Select lease length</option>
+                            <option value="6-months">6 months</option>
+                            <option value="12-months">12 months</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">About Me (short)</label>
+                        <textarea id="bio" name="bio" rows="4" placeholder="Tell people a little about yourself..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="hobbies">Hobbies (comma separated)</label>
+                        <input type="text" id="hobbies" name="hobbies" placeholder="e.g., hiking, coding, chess">
+                    </div>
+
+                    <div class="form-group">
+                        <input type="file" id="profile-pic" name="profile-pic" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Profile
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Survey Section -->
+        <section id="survey" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-clipboard-list"></i> Lifestyle Compatibility Survey</h2>
+                <form id="surveyForm" class="survey-form">
+                    <div class="question-group">
+                        <h3>Lifestyle Preferences</h3>
+                        
+                        <div class="question">
+                            <label>How important is proximity to Virginia Tech campus?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="campus-proximity" value="5"> Very Important</label>
+                                <label><input type="radio" name="campus-proximity" value="4"> Important</label>
+                                <label><input type="radio" name="campus-proximity" value="3"> Neutral</label>
+                                <label><input type="radio" name="campus-proximity" value="2"> Not Important</label>
+                                <label><input type="radio" name="campus-proximity" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is access to public transportation?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="transportation" value="5"> Very Important</label>
+                                <label><input type="radio" name="transportation" value="4"> Important</label>
+                                <label><input type="radio" name="transportation" value="3"> Neutral</label>
+                                <label><input type="radio" name="transportation" value="2"> Not Important</label>
+                                <label><input type="radio" name="transportation" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is parking availability?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="parking" value="5"> Very Important</label>
+                                <label><input type="radio" name="parking" value="4"> Important</label>
+                                <label><input type="radio" name="parking" value="3"> Neutral</label>
+                                <label><input type="radio" name="parking" value="2"> Not Important</label>
+                                <label><input type="radio" name="parking" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <h3>Living Environment</h3>
+                        
+                        <div class="question">
+                            <label>What's your noise tolerance level?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="noise" value="1"> Very Quiet</label>
+                                <label><input type="radio" name="noise" value="2"> Quiet</label>
+                                <label><input type="radio" name="noise" value="3"> Moderate</label>
+                                <label><input type="radio" name="noise" value="4"> Some Noise OK</label>
+                                <label><input type="radio" name="noise" value="5"> Noise Doesn't Bother Me</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important are modern amenities (gym, pool, etc.)?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="amenities" value="5"> Very Important</label>
+                                <label><input type="radio" name="amenities" value="4"> Important</label>
+                                <label><input type="radio" name="amenities" value="3"> Neutral</label>
+                                <label><input type="radio" name="amenities" value="2"> Not Important</label>
+                                <label><input type="radio" name="amenities" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is pet-friendliness?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="pets" value="5"> Very Important</label>
+                                <label><input type="radio" name="pets" value="4"> Important</label>
+                                <label><input type="radio" name="pets" value="3"> Neutral</label>
+                                <label><input type="radio" name="pets" value="2"> Not Important</label>
+                                <label><input type="radio" name="pets" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <h3>Social Preferences</h3>
+                        
+                        <div class="question">
+                            <label>How important is a social/community atmosphere?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="social" value="5"> Very Important</label>
+                                <label><input type="radio" name="social" value="4"> Important</label>
+                                <label><input type="radio" name="social" value="3"> Neutral</label>
+                                <label><input type="radio" name="social" value="2"> Not Important</label>
+                                <label><input type="radio" name="social" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is proximity to downtown Blacksburg?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="downtown" value="5"> Very Important</label>
+                                <label><input type="radio" name="downtown" value="4"> Important</label>
+                                <label><input type="radio" name="downtown" value="3"> Neutral</label>
+                                <label><input type="radio" name="downtown" value="2"> Not Important</label>
+                                <label><input type="radio" name="downtown" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-calculator"></i>
+                        Calculate Compatibility
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Roommate Survey Section -->
+        <section id="roommate-survey" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-users"></i> Roommate Compatibility Survey</h2>
+                <p class="survey-intro">This optional survey helps us match you with compatible roommates in the Blacksburg area.</p>
+                <form id="roommateSurveyForm" class="survey-form">
+                    <div class="question-group">
+                        <h3>Living Habits & Preferences</h3>
+                        
+                        <div class="question">
+                            <label>What's your ideal bedtime?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="bedtime" value="early"> Early (9-10 PM)</label>
+                                <label><input type="radio" name="bedtime" value="normal"> Normal (10-11 PM)</label>
+                                <label><input type="radio" name="bedtime" value="late"> Late (11 PM-12 AM)</label>
+                                <label><input type="radio" name="bedtime" value="very-late"> Very Late (12 AM+)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How often do you have guests over?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="guests" value="never"> Never</label>
+                                <label><input type="radio" name="guests" value="rarely"> Rarely (1-2 times/month)</label>
+                                <label><input type="radio" name="guests" value="sometimes"> Sometimes (weekly)</label>
+                                <label><input type="radio" name="guests" value="often"> Often (multiple times/week)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How clean do you keep your living space?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="cleanliness" value="very-clean"> Very Clean</label>
+                                <label><input type="radio" name="cleanliness" value="clean"> Clean</label>
+                                <label><input type="radio" name="cleanliness" value="moderate"> Moderate</label>
+                                <label><input type="radio" name="cleanliness" value="messy"> Messy</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is having a quiet study environment?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="study-quiet" value="5"> Very Important</label>
+                                <label><input type="radio" name="study-quiet" value="4"> Important</label>
+                                <label><input type="radio" name="study-quiet" value="3"> Neutral</label>
+                                <label><input type="radio" name="study-quiet" value="2"> Not Important</label>
+                                <label><input type="radio" name="study-quiet" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <h3>Social & Lifestyle</h3>
+                        
+                        <div class="question">
+                            <label>How social are you at home?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="social-home" value="very-social"> Very Social</label>
+                                <label><input type="radio" name="social-home" value="social"> Social</label>
+                                <label><input type="radio" name="social-home" value="moderate"> Moderate</label>
+                                <label><input type="radio" name="social-home" value="private"> Private</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>Do you smoke or vape?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="smoking" value="never"> Never</label>
+                                <label><input type="radio" name="smoking" value="socially"> Socially</label>
+                                <label><input type="radio" name="smoking" value="regularly"> Regularly</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How often do you cook at home?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="cooking" value="daily"> Daily</label>
+                                <label><input type="radio" name="cooking" value="often"> Often (4-5 times/week)</label>
+                                <label><input type="radio" name="cooking" value="sometimes"> Sometimes (2-3 times/week)</label>
+                                <label><input type="radio" name="cooking" value="rarely"> Rarely (1-2 times/week)</label>
+                                <label><input type="radio" name="cooking" value="never"> Never</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is sharing meals with roommates?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="shared-meals" value="5"> Very Important</label>
+                                <label><input type="radio" name="shared-meals" value="4"> Important</label>
+                                <label><input type="radio" name="shared-meals" value="3"> Neutral</label>
+                                <label><input type="radio" name="shared-meals" value="2"> Not Important</label>
+                                <label><input type="radio" name="shared-meals" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <h3>Personal Preferences</h3>
+                        
+                        <div class="question">
+                            <label>What's your ideal roommate relationship?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="relationship" value="friends"> Close Friends</label>
+                                <label><input type="radio" name="relationship" value="friendly"> Friendly Acquaintances</label>
+                                <label><input type="radio" name="relationship" value="civil"> Civil Roommates</label>
+                                <label><input type="radio" name="relationship" value="minimal"> Minimal Interaction</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How do you handle conflicts?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="conflict-resolution" value="direct"> Direct Communication</label>
+                                <label><input type="radio" name="conflict-resolution" value="discussion"> Open Discussion</label>
+                                <label><input type="radio" name="conflict-resolution" value="avoid"> Avoid Confrontation</label>
+                                <label><input type="radio" name="conflict-resolution" value="mediator"> Prefer Mediator</label>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <label>How important is having similar academic/career goals?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="goals-similarity" value="5"> Very Important</label>
+                                <label><input type="radio" name="goals-similarity" value="4"> Important</label>
+                                <label><input type="radio" name="goals-similarity" value="3"> Neutral</label>
+                                <label><input type="radio" name="goals-similarity" value="2"> Not Important</label>
+                                <label><input type="radio" name="goals-similarity" value="1"> Not at All</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Roommate Survey
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-chart-line"></i> Your Apartment Matches</h2>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <div></div>
+                    <div>
+                        <button id="toggle-debug-panel" class="btn btn-outline">Toggle Debug Panel</button>
+                    </div>
+                </div>
+                <div id="results-content">
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>Complete your profile and survey to see your apartment matches!</p>
+                    </div>
+                </div>
+                <div id="debug-panel" style="display:none;margin-top:12px;padding:12px;border-radius:8px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.06);font-size:13px;">
+                    <h3 style="margin-top:0;">Compatibility Debug Panel</h3>
+                    <div id="debug-weights" style="margin-bottom:10px;"></div>
+                    <div id="debug-breakdown"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preferences Section -->
+        <section id="preferences" class="tab-content">
+            <div class="card">
+                <h2><i class="fas fa-sliders-h"></i> Rank Your Preferences</h2>
+                <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;">
+                    <p class="preferences-intro" style="margin:0;">Rank the importance of each survey factor to get more accurate apartment matches.</p>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <button type="button" id="reset-preferences" class="btn">Reset to Survey</button>
+                    </div>
+                </div>
+                <form id="preferencesForm" class="preferences-form">
+                    <div class="ranking-section">
+                        <h3>Apartment Features</h3>
+                        <div style="display:flex;gap:24px;align-items:flex-start;">
+                            <div style="display:flex;gap:12px;align-items:flex-start;">
+                                <div>
+                                    <div id="preferences-pie" style="width:220px;height:220px;border-radius:50%;background:conic-gradient(#fff 0 0);box-shadow:inset 0 0 40px rgba(0,0,0,0.06);"></div>
+                                    <div style="text-align:center;margin-top:6px;font-size:13px;">Apartment Preferences</div>
+                                </div>
+                            </div>
+                            <div class="ranking-items" style="flex:1;">
+                            <div class="ranking-item" data-feature="campus-proximity">
+                                <label for="campus-proximity-range">Campus Proximity</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="campus-proximity-range" name="campus-proximity" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
++                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="transportation">
+                                <label for="transportation-range">Transportation Access</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="transportation-range" name="transportation" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="parking">
+                                <label for="parking-range">Parking Availability</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="parking-range" name="parking" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="noise">
+                                <label for="noise-range">Noise Level</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="noise-range" name="noise" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="amenities">
+                                <label for="amenities-range">Amenities</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="amenities-range" name="amenities" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="pets">
+                                <label for="pets-range">Pet Friendliness</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="pets-range" name="pets" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="social">
+                                <label for="social-range">Social Atmosphere</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="social-range" name="social" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ranking-item" data-feature="downtown">
+                                <label for="downtown-range">Downtown Proximity</label>
+                                <div style="display:flex;gap:8px;align-items:center;">
+                                    <input type="range" id="downtown-range" name="downtown" min="0" max="100" value="12.5" class="pref-range">
+                                    <div style="width:64px;text-align:right;"><input type="number" class="pref-number" min="0" max="100" step="0.1" value="12.5" style="width:64px;text-align:right;" /></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden input to store custom order as CSV for apartment features -->
+                        <input type="hidden" id="preference-order" name="preference-order" value="campus-proximity,transportation,parking,noise,amenities,pets,social,downtown">
+                    </div>
+
+                    <!-- Roommate features block (separate section placed under Apartment Features) -->
+                    <div style="margin-top:18px;border-top:1px solid #eee;padding-top:12px;">
+                        <h3>Roommate features</h3>
+                        <div style="display:flex;gap:24px;align-items:flex-start;">
+                            <div style="display:flex;gap:12px;align-items:flex-start;">
+                                <div>
+                                    <div id="roommate-preferences-pie" style="width:220px;height:220px;border-radius:50%;background:conic-gradient(#fff 0 0);box-shadow:inset 0 0 40px rgba(0,0,0,0.06);"></div>
+                                    <div style="text-align:center;margin-top:6px;font-size:13px;">Roommate Preferences</div>
+                                </div>
+                            </div>
+                            <div class="roommate-ranking-items" style="flex:1;">
+                                <!-- roommate ranking items -->
+                                <div class="ranking-item" data-feature="bedtime">
+                                    <label for="bedtime-range">Bedtime Alignment</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="bedtime-range" name="bedtime" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="guests">
+                                    <label for="guests-range">Guests Frequency</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="guests-range" name="guests" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="cleanliness">
+                                    <label for="cleanliness-range">Cleanliness</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="cleanliness-range" name="cleanliness" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="study-quiet">
+                                    <label for="study-quiet-range">Quiet Study Importance</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="study-quiet-range" name="study-quiet" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="social-home">
+                                    <label for="social-home-range">Social Atmosphere at Home</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="social-home-range" name="social-home" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="smoking">
+                                    <label for="smoking-range">Smoking Tolerance</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="smoking-range" name="smoking" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="cooking">
+                                    <label for="cooking-range">Cooking Frequency</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="cooking-range" name="cooking" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="shared-meals">
+                                    <label for="shared-meals-range">Shared Meals Importance</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="shared-meals-range" name="shared-meals" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="relationship">
+                                    <label for="relationship-range">Preferred Relationship</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="relationship-range" name="relationship" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                                <div class="ranking-item" data-feature="goals-similarity">
+                                    <label for="goals-similarity-range">Goals Similarity</label>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <input type="range" id="goals-similarity-range" name="goals-similarity" min="0" max="100" value="10" class="roommate-pref-range">
+                                        <div style="width:64px;text-align:right;"><input type="number" class="roommate-pref-number" min="0" max="100" step="0.1" value="10" style="width:64px;text-align:right;" /></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Preferences & Update Results
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
